@@ -1,0 +1,14 @@
+name: JavaScript Code Linter
+on:
+  push:
+    branches: main
+jobs:
+  JavaScriptCodeLinter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code in Repository
+        uses: actions/checkout@v4
+      - name: Install JS Linter Biome
+        run: npm install --save-dev --save-exact @biomejs/biome
+      - name: Validate JS file
+        run: npx @biomejs/biome check $GITHUB_WORKSPACE/ProgramCodeModified.js
